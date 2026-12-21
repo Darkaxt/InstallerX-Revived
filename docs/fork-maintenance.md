@@ -95,16 +95,15 @@ verified local build and direct GitHub publication path.
 
 ## Schedule
 
-The Codex task heartbeat runs weekly on Monday at 09:00 Europe/Berlin. It stays
-quiet when no upstream changes require action and publishes only a fully
-verified integrated update. Report meaningful completion, failure or required
-user action. Do not create speculative releases or merge unmerged upstream PRs.
+Since 2026-12-12 the Reframe scheduled task "Sync and release InstallerX Resigned" of the thread
+"InstallerX Resigned" runs this procedure. It watches upstream main and starts a run when new
+commits land. It stays quiet when no upstream changes require action and publishes only a fully
+verified integrated update. It reports meaningful completion, failure or required user action.
+Do not create speculative releases or merge unmerged upstream PRs.
 
-On the current Windows host (Europe/Madrid), its saved local schedule is
-Monday 09:00, corresponding to Monday 09:00 Berlin in winter and summer. The
-2026-11-16 maintenance corrected the former Bucharest 10:00 conversion after
-the host zone changed. Reconcile this conversion if the host timezone changes;
-preserve the intended Berlin time.
+Before publishing changed behavior, the run hands a pre-deployment audit to the deploying manager
+(the "LLM Coordinator" thread) and publishes only after AUTHORIZE for the exact commit. Build
+the release once, from the audited commit.
 
-Automation ID: `sync-and-release-installerx-resign` (ACTIVE), attached to the
-original implementation task. Its saved recurrence and scope were inspected.
+The Codex automation `sync-and-release-installerx-resign` was paused by the user on 2026-12-12.
+A run first checks its saved status and stands down if it is ACTIVE again.
