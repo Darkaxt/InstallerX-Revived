@@ -60,12 +60,12 @@ import com.rosan.installer.ui.family.miuix.installer.components.AppInfoSlot
 import com.rosan.installer.ui.family.miuix.installer.components.AppInfoState
 import com.rosan.installer.ui.feature.installer.InstallerViewAction
 import com.rosan.installer.ui.feature.installer.InstallerViewModel
+import com.rosan.installer.ui.feature.installer.components.InstallerPatchActions
 import com.rosan.installer.ui.feature.installer.mapper.InstallNoticeResources
 import com.rosan.installer.ui.feature.installer.mapper.InstallStateUiMapper
 import com.rosan.installer.ui.miuix.widgets.MiuixInfoChipGroup
 import com.rosan.installer.ui.miuix.widgets.MiuixInstallerTipCard
 import com.rosan.installer.ui.miuix.widgets.MiuixNavigationItemWidget
-import com.rosan.installer.ui.feature.installer.components.InstallerPatchActions
 import com.rosan.installer.ui.theme.miuixSheetCardColors
 import com.rosan.installer.ui.util.formatSize
 import com.rosan.installer.ui.util.isGestureNavigation

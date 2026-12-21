@@ -47,11 +47,11 @@ import com.rosan.installer.ui.family.md3.installer.dialog.DialogParamsType
 import com.rosan.installer.ui.family.md3.installer.dialog.dialogButtons
 import com.rosan.installer.ui.feature.installer.InstallerViewAction
 import com.rosan.installer.ui.feature.installer.InstallerViewModel
+import com.rosan.installer.ui.feature.installer.components.InstallerPatchActions
 import com.rosan.installer.ui.feature.installer.mapper.InstallNoticeResources
 import com.rosan.installer.ui.feature.installer.mapper.InstallStateUiMapper
 import com.rosan.installer.ui.md3.widgets.chip.Chip
 import com.rosan.installer.ui.md3.widgets.chip.InstallInfoChipGroup
-import com.rosan.installer.ui.feature.installer.components.InstallerPatchActions
 import org.koin.compose.koinInject
 
 @Composable
