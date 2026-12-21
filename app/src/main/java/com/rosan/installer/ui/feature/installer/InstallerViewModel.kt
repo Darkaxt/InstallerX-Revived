@@ -839,9 +839,8 @@ class InstallerViewModel(
 
     private fun install(background: Boolean = false, resign: Boolean = false) {
         autoInstallJob?.cancel()
-        if (resign) session.resignRequested = true
         Timber.d("Standard installation triggered. Background: $background, Resign: $resign, Contains Module: $isInstallingModule")
-        session.install(true, background)
+        session.install(true, background, resign)
     }
 
     private fun requestUnknownSourcePermission() {

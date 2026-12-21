@@ -6,6 +6,7 @@ import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rosan.installer.domain.settings.model.config.Authorizer
+import com.rosan.installer.domain.settings.model.preferences.theme.UiFamily
 import com.rosan.installer.domain.settings.repository.AppSettingsRepository
 import com.rosan.installer.domain.settings.repository.BooleanSetting
 import com.rosan.installer.domain.settings.repository.StringSetting
@@ -30,7 +31,7 @@ class MorpheHandoffTest {
         val settings = GlobalContext.get().get<AppSettingsRepository>()
         val authorizer = if (InstrumentationRegistry.getArguments().getString("authorizer") == "shizuku") Authorizer.Shizuku else Authorizer.None
         settings.putString(StringSetting.Authorizer, authorizer.value)
-        settings.putBoolean(BooleanSetting.UiUseMiuix, InstrumentationRegistry.getArguments().getString("miuix") == "true")
+        settings.putUiFamily(if (InstrumentationRegistry.getArguments().getString("miuix") == "true") UiFamily.MIUIX else UiFamily.MATERIAL3)
         settings.putBoolean(BooleanSetting.DialogDisableNotificationOnDismiss, true)
         val file = File(context.filesDir, "morphe-runtime-base.apk")
         InstrumentationRegistry.getInstrumentation().context.assets.open("resigning/base.apk").use { input ->

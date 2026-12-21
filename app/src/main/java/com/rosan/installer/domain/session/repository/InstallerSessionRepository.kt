@@ -27,7 +27,6 @@ interface InstallerSessionRepository : Closeable {
     var data: List<DataEntity>
     var sourceUris: List<String>
     var referrerUri: String?
-    var resignRequested: Boolean
     var resignedPackages: Set<String>
     var analysisResults: List<PackageAnalysisResult>
     val progress: Flow<ProgressEntity>
@@ -56,8 +55,9 @@ interface InstallerSessionRepository : Closeable {
      * Request Do Package/Module Install
      * @param triggerAuth request or not request user biometric auth
      * @param background request backgrounding the session after auth succeeds
+     * @param resign explicitly re-sign this install with the personal identity; bound to this request only
      */
-    fun install(triggerAuth: Boolean, background: Boolean = false)
+    fun install(triggerAuth: Boolean, background: Boolean = false, resign: Boolean = false)
     fun installMultiple(entities: List<SelectInstallEntity>, triggerAuth: Boolean = true)
 
     /**

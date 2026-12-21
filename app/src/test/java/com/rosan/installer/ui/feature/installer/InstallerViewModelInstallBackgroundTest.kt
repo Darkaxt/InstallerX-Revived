@@ -75,6 +75,10 @@ class InstallerViewModelInstallBackgroundTest {
             check(name == "isSystemApp")
             true
         },
+        apkResigningRepository = stub { name, _ ->
+            check(name == "explicitEligiblePackages")
+            emptySet<String>()
+        },
     )
 
     private inline fun <reified T> stub(

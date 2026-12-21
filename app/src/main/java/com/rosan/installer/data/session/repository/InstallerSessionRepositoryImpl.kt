@@ -41,7 +41,6 @@ class InstallerSessionRepositoryImpl(override val id: String, private val onClos
     override var data: List<DataEntity> by mutableStateOf(emptyList())
     override var sourceUris: List<String> by mutableStateOf(emptyList())
     override var referrerUri: String? by mutableStateOf(null)
-    override var resignRequested: Boolean = false
     override var resignedPackages: Set<String> = emptySet()
     override var analysisResults: List<PackageAnalysisResult> by mutableStateOf(emptyList())
     override val progress: MutableSharedFlow<ProgressEntity> = MutableStateFlow(ProgressEntity.Ready)
@@ -77,9 +76,9 @@ class InstallerSessionRepositoryImpl(override val id: String, private val onClos
         sendAction(Action.Analyse)
     }
 
-    override fun install(triggerAuth: Boolean, background: Boolean) {
-        Timber.d("[id=$id] install() called (triggerAuth=$triggerAuth, background=$background). Emitting Action.Install.")
-        sendAction(Action.Install(triggerAuth, background))
+    override fun install(triggerAuth: Boolean, background: Boolean, resign: Boolean) {
+        Timber.d("[id=$id] install() called (triggerAuth=$triggerAuth, background=$background, resign=$resign). Emitting Action.Install.")
+        sendAction(Action.Install(triggerAuth, background, resign))
     }
 
     override fun installMultiple(entities: List<SelectInstallEntity>, triggerAuth: Boolean) {
@@ -216,7 +215,7 @@ class InstallerSessionRepositoryImpl(override val id: String, private val onClos
          * @see com.rosan.installer.ui.feature.installer.InstallerViewAction.Install
          * @see com.rosan.installer.data.session.handler.ActionHandler.handleSingleInstall
          */
-        data class Install(val triggerAuth: Boolean, val background: Boolean = false) : Action
+        data class Install(val triggerAuth: Boolean, val background: Boolean = false, val resign: Boolean = false) : Action
 
         /**
          * Install multiple module/apk

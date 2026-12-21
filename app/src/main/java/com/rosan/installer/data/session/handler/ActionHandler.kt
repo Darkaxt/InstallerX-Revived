@@ -67,6 +67,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -255,7 +256,7 @@ class ActionHandler(override val scope: CoroutineScope, override val session: In
 
             is InstallerSessionRepositoryImpl.Action.Analyse -> analyse()
 
-            is InstallerSessionRepositoryImpl.Action.Install -> handleSingleInstall(action.triggerAuth, action.background)
+            is InstallerSessionRepositoryImpl.Action.Install -> handleSingleInstall(action.triggerAuth, action.background, action.resign)
 
             is InstallerSessionRepositoryImpl.Action.InstallMultiple -> handleMultiInstall(action.triggerAuth)
 
@@ -467,13 +468,13 @@ class ActionHandler(override val scope: CoroutineScope, override val session: In
         BiometricAuthMode.FollowConfig.value,
     ).first().let { BiometricAuthMode.fromValueOrDefault(it) }
 
-    private suspend fun handleSingleInstall(triggerAuth: Boolean, background: Boolean) {
+    private suspend fun handleSingleInstall(triggerAuth: Boolean, background: Boolean, resign: Boolean) {
         executeSingleInstall(
             session = session,
             triggerAuth = triggerAuth,
             background = background,
             authenticate = { requestUserBiometricAuthentication(true) },
-            performInstall = ::performInstallLogic,
+            performInstall = { performInstallLogic(explicitlyResign = resign) },
         )
     }
 
@@ -516,7 +517,7 @@ class ActionHandler(override val scope: CoroutineScope, override val session: In
                         processInstallation(
                             config = session.config,
                             analysisResults = tempResults,
-                            explicitlyResign = session.resignRequested,
+                            explicitlyResign = false,
                             rememberedResigningPackages = session.resignedPackages,
                             onResignedPackages = { session.resignedPackages = session.resignedPackages + it },
                             metadata = installMetadata(),
@@ -574,14 +575,14 @@ class ActionHandler(override val scope: CoroutineScope, override val session: In
     /**
      * Performs the installation logic.
      */
-    private suspend fun performInstallLogic() {
+    private suspend fun performInstallLogic(explicitlyResign: Boolean) {
         Timber.d("[id=$sessionId] install: Starting installation process via UseCase.")
 
         runWithSelfUpdateRecovery(session.analysisResults) {
             processInstallation(
                 config = session.config,
                 analysisResults = session.analysisResults,
-                explicitlyResign = session.resignRequested,
+                explicitlyResign = explicitlyResign,
                 rememberedResigningPackages = session.resignedPackages,
                 onResignedPackages = { session.resignedPackages = session.resignedPackages + it },
                 metadata = installMetadata(),
@@ -1058,6 +1059,8 @@ internal suspend fun executeSingleInstall(
     if (triggerAuth) {
         authenticate()
     }
+    // A newer action supersedes this one; stop before backgrounding, signing or installing.
+    currentCoroutineContext().ensureActive()
     if (background) {
         session.background(true)
     }

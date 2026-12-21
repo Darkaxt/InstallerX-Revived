@@ -11,6 +11,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rosan.installer.R
 import com.rosan.installer.domain.engine.repository.SigningIdentityRepository
+import com.rosan.installer.domain.settings.model.preferences.theme.UiFamily
 import com.rosan.installer.domain.settings.provider.ThemeStateProvider
 import com.rosan.installer.domain.settings.repository.AppSettingsRepository
 import com.rosan.installer.domain.settings.repository.BooleanSetting
@@ -35,13 +36,16 @@ class SigningSettingsUiTest {
     fun bothInterfacesRenderSigningControlsAndCancelReplacement() = runBlocking {
         val settings = GlobalContext.get().get<AppSettingsRepository>()
         val identities = GlobalContext.get().get<SigningIdentityRepository>()
-        val originalStyle = settings.getBoolean(BooleanSetting.UiUseMiuix).first()
+        val originalFamily = settings.preferencesFlow.first().uiFamily
         val originalOs4 = settings.getBoolean(BooleanSetting.UiUseMiuixOs4).first()
         try {
             for ((miuix, os4) in listOf(false to false, true to false, true to true)) {
-                settings.putBoolean(BooleanSetting.UiUseMiuix, miuix)
+                val family = if (miuix) UiFamily.MIUIX else UiFamily.MATERIAL3
+                settings.putUiFamily(family)
                 settings.putBoolean(BooleanSetting.UiUseMiuixOs4, os4)
-                GlobalContext.get().get<ThemeStateProvider>().themeStateFlow.first { it.isLoaded && it.useMiuix == miuix && it.useMiuixOs4 == os4 }
+                GlobalContext.get().get<ThemeStateProvider>().themeStateFlow.first {
+                    it.isLoaded && it.uiFamily == family && it.miuixOptions.useOs4 == os4
+                }
                 val originalFingerprint = identities.info()?.fingerprint
                 var activity: Activity? = null
                 try {
@@ -73,7 +77,7 @@ class SigningSettingsUiTest {
                 }
             }
         } finally {
-            settings.putBoolean(BooleanSetting.UiUseMiuix, originalStyle)
+            settings.putUiFamily(originalFamily)
             settings.putBoolean(BooleanSetting.UiUseMiuixOs4, originalOs4)
         }
     }
