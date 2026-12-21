@@ -35,7 +35,7 @@ import com.rosan.installer.ui.feature.settings.preferred.signing.rememberSigning
 import com.rosan.installer.ui.feature.settings.preferred.signing.stringResourceId
 import com.rosan.installer.ui.navigation.LocalNavigator
 import com.rosan.installer.ui.md3.widgets.setting.BaseWidget
-import com.rosan.installer.ui.md3.widgets.setting.ExpressiveBackButton
+import com.rosan.installer.ui.family.md3.widget.setting.AppExpressiveBackButton
 import com.rosan.installer.ui.md3.widgets.setting.SegmentedColumn
 import org.koin.androidx.compose.koinViewModel
 
@@ -52,7 +52,7 @@ fun SigningSettingsPage(viewModel: SigningSettingsViewModel = koinViewModel()) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         topBar = {
-            TopAppBar(title = { Text(stringResource(R.string.signing_settings)) }, navigationIcon = { ExpressiveBackButton { navigator.pop() } })
+            TopAppBar(title = { Text(stringResource(R.string.signing_settings)) }, navigationIcon = { AppExpressiveBackButton { navigator.pop() } })
         },
     ) { padding ->
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
